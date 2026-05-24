@@ -1,0 +1,233 @@
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_4_0.xsd"
+         version="4.0">
+
+  <display-name>Archetype Created Web Application</display-name>
+
+  <!-- Servlet Mappings -->
+  <servlet>
+    <servlet-name>LoginServlet</servlet-name>
+    <servlet-class>servlets.LoginServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>LoginServlet</servlet-name>
+    <url-pattern>/LoginServlet</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>LogoutServlet</servlet-name>
+    <servlet-class>servlets.LogoutServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>LogoutServlet</servlet-name>
+    <url-pattern>/LogoutServlet</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>StudentServlet</servlet-name>
+    <servlet-class>servlets.StudentServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>StudentServlet</servlet-name>
+    <url-pattern>/StudentServlet</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>InstructorServlet</servlet-name>
+    <servlet-class>servlets.InstructorServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>InstructorServlet</servlet-name>
+    <url-pattern>/InstructorServlet</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>VehicleServlet</servlet-name>
+    <servlet-class>servlets.VehicleServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>VehicleServlet</servlet-name>
+    <url-pattern>/VehicleServlet</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>LessonServlet</servlet-name>
+    <servlet-class>servlets.LessonServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>LessonServlet</servlet-name>
+    <url-pattern>/LessonServlet</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>PaymentServlet</servlet-name>
+    <servlet-class>servlets.PaymentServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>PaymentServlet</servlet-name>
+    <url-pattern>/PaymentServlet</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>StudentDashboardServlet</servlet-name>
+    <servlet-class>servlets.StudentDashboardServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>StudentDashboardServlet</servlet-name>
+    <url-pattern>/StudentDashboardServlet</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>InstructorDashboardServlet</servlet-name>
+    <servlet-class>servlets.InstructorDashboardServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>InstructorDashboardServlet</servlet-name>
+    <url-pattern>/InstructorDashboardServlet</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>AdminDashboardServlet</servlet-name>
+    <servlet-class>servlets.AdminDashboardServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AdminDashboardServlet</servlet-name>
+    <url-pattern>/AdminDashboardServlet</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>AdminUserServlet</servlet-name>
+    <servlet-class>servlets.AdminUserServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AdminUserServlet</servlet-name>
+    <url-pattern>/AdminUserServlet</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>StudentManagerDashboardServlet</servlet-name>
+    <servlet-class>servlets.StudentManagerDashboardServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>StudentManagerDashboardServlet</servlet-name>
+    <url-pattern>/StudentManagerDashboardServlet</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>InstructorManagerDashboardServlet</servlet-name>
+    <servlet-class>servlets.InstructorManagerDashboardServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>InstructorManagerDashboardServlet</servlet-name>
+    <url-pattern>/InstructorManagerDashboardServlet</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>LessonCreatorDashboardServlet</servlet-name>
+    <servlet-class>servlets.LessonCreatorDashboardServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>LessonCreatorDashboardServlet</servlet-name>
+    <url-pattern>/LessonCreatorDashboardServlet</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>VehicleManagerDashboardServlet</servlet-name>
+    <servlet-class>servlets.VehicleManagerDashboardServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>VehicleManagerDashboardServlet</servlet-name>
+    <url-pattern>/VehicleManagerDashboardServlet</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>PaymentManagerDashboardServlet</servlet-name>
+    <servlet-class>servlets.PaymentManagerDashboardServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>PaymentManagerDashboardServlet</servlet-name>
+    <url-pattern>/PaymentManagerDashboardServlet</url-pattern>
+  </servlet-mapping>
+
+  <!-- Session Config -->
+  <session-config>
+    <session-timeout>30</session-timeout>
+  </session-config>
+
+  <!-- Welcome File -->
+  <welcome-file-list>
+    <welcome-file>index.html</welcome-file>
+  </welcome-file-list>
+
+  <!-- Filters -->
+  <filter>
+    <filter-name>AuthFilter</filter-name>
+    <filter-class>servlets.AuthFilter</filter-class>
+  </filter>
+  <filter-mapping>
+    <filter-name>AuthFilter</filter-name>
+    <url-pattern>/admin/*</url-pattern>
+  </filter-mapping>
+  <filter-mapping>
+    <filter-name>AuthFilter</filter-name>
+    <url-pattern>/AdminDashboardServlet</url-pattern>
+  </filter-mapping>
+  <filter-mapping>
+    <filter-name>AuthFilter</filter-name>
+    <url-pattern>/StudentDashboardServlet</url-pattern>
+  </filter-mapping>
+  <filter-mapping>
+    <filter-name>AuthFilter</filter-name>
+    <url-pattern>/InstructorDashboardServlet</url-pattern>
+  </filter-mapping>
+  <filter-mapping>
+    <filter-name>AuthFilter</filter-name>
+    <url-pattern>/StudentManagerDashboardServlet</url-pattern>
+  </filter-mapping>
+  <filter-mapping>
+    <filter-name>AuthFilter</filter-name>
+    <url-pattern>/InstructorManagerDashboardServlet</url-pattern>
+  </filter-mapping>
+  <filter-mapping>
+    <filter-name>AuthFilter</filter-name>
+    <url-pattern>/LessonCreatorDashboardServlet</url-pattern>
+  </filter-mapping>
+  <filter-mapping>
+    <filter-name>AuthFilter</filter-name>
+    <url-pattern>/VehicleManagerDashboardServlet</url-pattern>
+  </filter-mapping>
+  <filter-mapping>
+    <filter-name>AuthFilter</filter-name>
+    <url-pattern>/PaymentManagerDashboardServlet</url-pattern>
+  </filter-mapping>
+  <filter-mapping>
+    <filter-name>AuthFilter</filter-name>
+    <url-pattern>/StudentServlet</url-pattern>
+  </filter-mapping>
+  <filter-mapping>
+    <filter-name>AuthFilter</filter-name>
+    <url-pattern>/AdminUserServlet</url-pattern>
+  </filter-mapping>
+  <filter-mapping>
+    <filter-name>AuthFilter</filter-name>
+    <url-pattern>/InstructorServlet</url-pattern>
+  </filter-mapping>
+  <filter-mapping>
+    <filter-name>AuthFilter</filter-name>
+    <url-pattern>/LessonServlet</url-pattern>
+  </filter-mapping>
+  <filter-mapping>
+    <filter-name>AuthFilter</filter-name>
+    <url-pattern>/VehicleServlet</url-pattern>
+  </filter-mapping>
+  <filter-mapping>
+    <filter-name>AuthFilter</filter-name>
+    <url-pattern>/PaymentServlet</url-pattern>
+  </filter-mapping>
+  <filter-mapping>
+    <filter-name>AuthFilter</filter-name>
+    <url-pattern>*.jsp</url-pattern>
+  </filter-mapping>
+
+</web-app>

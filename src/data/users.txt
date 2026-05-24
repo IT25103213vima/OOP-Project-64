@@ -1,0 +1,8 @@
+1,admin,admin123,admin
+2,kamal,kamal123,student
+3,Studentmgr,Std123,student_manager
+4,instructormgr,ins123,instructor_manager
+5,lessonctr,les123,lesson_creator
+6,vehiclmgr,veh123,vehicle_manager
+7,paymentmgr,pay123,payment_manager
+8,Nimal,nimal123,instructor
