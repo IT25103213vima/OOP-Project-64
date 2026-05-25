@@ -61,15 +61,90 @@ public class LessonServlet extends HttpServlet {
         }
         String action = request.getParameter("action");
         if ("add".equals(action)) {
-            try {
-                int studentId = Integer.parseInt(request.getParameter("studentId"));
-                int instructorId = Integer.parseInt(request.getParameter("instructorId"));
-                int vehicleId = Integer.parseInt(request.getParameter("vehicleId"));
-                Date lessonDate = Date.valueOf(request.getParameter("lessonDate"));
-                Time lessonTime = parseLessonTime(request.getParameter("lessonTime"));
-                String status = request.getParameter("status");
-                String notes = request.getParameter("notes");
+            // Server-side validation
+            java.util.Map<String, String> fieldErrors = new java.util.HashMap<>();
+            Integer studentId = null, instructorId = null, vehicleId = null;
+            Date lessonDate = null;
+            Time lessonTime = null;
+            String status = request.getParameter("status");
+            String notes = request.getParameter("notes");
 
+            // validate ids
+            try {
+                studentId = Integer.parseInt(request.getParameter("studentId"));
+                if (studentDAO.read(studentId) == null) {
+                    fieldErrors.put("studentId", "Selected student does not exist");
+                }
+            } catch (Exception ex) {
+                fieldErrors.put("studentId", "Invalid student selection");
+            }
+            try {
+                instructorId = Integer.parseInt(request.getParameter("instructorId"));
+                if (instructorDAO.read(instructorId) == null) {
+                    fieldErrors.put("instructorId", "Selected instructor does not exist");
+                }
+            } catch (Exception ex) {
+                fieldErrors.put("instructorId", "Invalid instructor selection");
+            }
+            try {
+                vehicleId = Integer.parseInt(request.getParameter("vehicleId"));
+                if (vehicleDAO.read(vehicleId) == null) {
+                    fieldErrors.put("vehicleId", "Selected vehicle does not exist");
+                }
+            } catch (Exception ex) {
+                fieldErrors.put("vehicleId", "Invalid vehicle selection");
+            }
+
+            // date validation (not empty, not in past)
+            try {
+                String dateParam = request.getParameter("lessonDate");
+                if (dateParam == null || dateParam.trim().isEmpty()) {
+                    fieldErrors.put("lessonDate", "Please choose a lesson date");
+                } else {
+                    lessonDate = Date.valueOf(dateParam);
+                    java.time.LocalDate today = java.time.LocalDate.now();
+                    if (lessonDate.toLocalDate().isBefore(today)) {
+                        fieldErrors.put("lessonDate", "Lesson date cannot be in the past");
+                    }
+                }
+            } catch (IllegalArgumentException ex) {
+                fieldErrors.put("lessonDate", "Invalid date format");
+            }
+
+            // time validation
+            try {
+                lessonTime = parseLessonTime(request.getParameter("lessonTime"));
+                if (lessonTime == null) {
+                    fieldErrors.put("lessonTime", "Please provide a valid lesson time");
+                }
+            } catch (Exception ex) {
+                fieldErrors.put("lessonTime", "Invalid time format");
+            }
+
+            // status validation
+            java.util.Set<String> allowed = new java.util.HashSet<>();
+            allowed.add("Pending"); allowed.add("Completed"); allowed.add("Cancelled");
+            if (status == null || !allowed.contains(status)) {
+                fieldErrors.put("status", "Please select a valid status");
+            }
+
+            // notes length
+            if (notes != null && notes.length() > 1000) {
+                fieldErrors.put("notes", "Notes must be 1000 characters or fewer");
+            }
+
+            if (!fieldErrors.isEmpty()) {
+                // forward back with errors and parameter values preserved
+                request.setAttribute("fieldErrors", fieldErrors);
+                request.setAttribute("students", studentDAO.getAll());
+                request.setAttribute("instructors", instructorDAO.getAll());
+                request.setAttribute("vehicles", vehicleDAO.getAll());
+                request.getRequestDispatcher("/admin/addLesson.jsp").forward(request, response);
+                return;
+            }
+
+            // If validation passed, create lesson
+            try {
                 Lesson lesson = new Lesson(0, studentId, instructorId, vehicleId, lessonDate, lessonTime, 0, status, notes);
                 lessonDAO.create(lesson);
                 System.out.println("[LessonServlet] Created lesson for studentId=" + studentId + ", instructorId=" + instructorId + ", vehicleId=" + vehicleId);
@@ -77,7 +152,6 @@ public class LessonServlet extends HttpServlet {
             } catch (Exception e) {
                 e.printStackTrace();
                 request.setAttribute("error", "Failed to add lesson: " + e.getMessage());
-                // forward back to add page with error message
                 request.setAttribute("students", studentDAO.getAll());
                 request.setAttribute("instructors", instructorDAO.getAll());
                 request.setAttribute("vehicles", vehicleDAO.getAll());
