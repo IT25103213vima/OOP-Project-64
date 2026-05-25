@@ -6,3 +6,5 @@
 6,vehiclmgr,veh123,vehicle_manager
 7,paymentmgr,pay123,payment_manager
 8,Nimal,nimal123,instructor
+9,Amal,Amal#123,student
+10,mhk,Sdf123@9,instructor
